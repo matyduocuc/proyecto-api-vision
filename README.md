@@ -20,7 +20,7 @@ app móvil no necesita cambios. Umbral por defecto: **0,50**.
 |---|---|
 | `app_vit.py`, `requirements_vit.txt` | API con ViT |
 | `modelo_vit_rostros/` | Configuración y clases del ViT. Los pesos (`model.safetensors`, 327 MB) están en el **Release `eft-1.0`** porque superan el límite de GitHub |
-| `notebook/EFT_ViT_vs_CNN.ipynb` | Notebook de la EFT con métricas y gráficos (usa `notebook/datos_rostros.py`) |
+| `notebook/EFT_ViT_vs_CNN.ipynb` | Notebook de la EFT con métricas y gráficos |
 
 ### Ejecutar la API con ViT
 
