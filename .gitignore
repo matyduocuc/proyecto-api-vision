@@ -2,3 +2,6 @@
 __pycache__/
 .venv/
 __pycache__/
+
+# Modelo ViT (327 MB): supera el limite de 100 MB de GitHub, se publica como Release
+modelo_vit_rostros/*.safetensors

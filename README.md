@@ -1,4 +1,44 @@
-# API de reconocimiento de rostros del curso (EP2 - Deep Learning AVY1103)
+# API de reconocimiento de rostros del curso (Deep Learning AVY1103)
+
+## EFT: reemplazo de la CNN por un Vision Transformer (ViT)
+
+En la Evaluación Final Transversal se aplicó un **ViT-Base** (`google/vit-base-patch16-224-in21k`) con fine-tuning al
+mismo set de fotos de la EP2 y se comparó con la CNN, usando **las mismas 49 fotos de test**:
+
+| | CNN A_basica 64x64x3 (EP2) | ViT-Base, 50 épocas (EFT) |
+|---|---|---|
+| Test accuracy | 0,878 (43/49) | 1,000 (49/49) |
+| F1 macro | 0,861 | 1,000 |
+| Alumnos aceptados, umbral 0,50 | 82 % | 95 % |
+| Desconocidos rechazados | 89 % | 100 % |
+| Tamaño | 14 MB | 343 MB |
+
+El ViT reemplaza a la CNN en la API (`app_vit.py`). Responde **los mismos endpoints y el mismo JSON**, así que la
+app móvil no necesita cambios. Umbral por defecto: **0,50**.
+
+| Archivo | Qué es |
+|---|---|
+| `app_vit.py`, `requirements_vit.txt` | API con ViT |
+| `modelo_vit_rostros/` | Configuración y clases del ViT. Los pesos (`model.safetensors`, 327 MB) están en el **Release `eft-1.0`** porque superan el límite de GitHub |
+| `notebook/EFT_ViT_vs_CNN.ipynb` | Notebook de la EFT con métricas y gráficos (usa `notebook/datos_rostros.py`) |
+
+### Ejecutar la API con ViT
+
+1. Descargar `model.safetensors` del Release `eft-1.0` y dejarlo en `modelo_vit_rostros/`.
+2. Instalar y levantar:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements_vit.txt
+uvicorn app_vit:app --host 0.0.0.0 --port 8000
+```
+
+Debe aparecer `Modelo ViT cargado. 20 clases. Umbral = 0.5`. La primera vez puede tardar ~1 minuto en arrancar.
+
+---
+
+## EP2: API con CNN (entrega original, etiqueta `entrega-ep2`)
 
 API hecha con FastAPI que recibe una foto de 128x128 pixeles (RGB) y responde con el nombre de la persona del curso, o con "La persona no está en la base de datos".
 
